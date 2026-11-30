@@ -352,7 +352,8 @@ export function BoostGame({ myName, party = null }: { myName: string; /** Game n
                         {sel === null ? "Tap a card to pass" : <>Pass {hand[sel]} <ArrowRight size={17} /></>}
                       </button>
                     )}
-                    <BoostButton phase={s.phase} ready={haveThree} done={iReacted} nope={nope} onTap={tapBoost} />
+                    {/* BOOST appears only when it can be used: you hold three of a kind, or someone called and everyone races */}
+                    {(haveThree || s.phase === "react") && <BoostButton phase={s.phase} ready={haveThree} done={iReacted} nope={nope} onTap={tapBoost} />}
                   </>
                 ) : (
                   <p className="rounded-xl border border-dashed border-line p-3 text-center text-sm text-soft">You joined after this game began: you&apos;re watching. You&apos;ll play the next one.</p>
