@@ -52,6 +52,7 @@ export function spokenGame(said: string): PartyGameKind | null {
   if (/bingo|housie|tambola/.test(t)) return "bingo";
   if (/connect ?(4|four)|four in a (row|line)/.test(t)) return "connect4";
   if (/\bboost\b|3 roses|three roses|alli ?malli/.test(t)) return "boost";
+  if (/\braja\b|raja rani|chor police|kings? (and|&) thie(f|ves)/.test(t)) return "raja";
   if (/\bchess\b/.test(t)) return "chess";
   if (/\bdots?\b|\bboxes\b/.test(t)) return "dots";
   if (/\bdraw(ing)?\b|\bguess\b|pictionary|sketch/.test(t)) return "draw";

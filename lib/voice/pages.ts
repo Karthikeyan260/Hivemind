@@ -44,6 +44,7 @@ export const VOICE_PAGES = [
   { path: "/games/bingo", what: "Bingo (also housie or tambola)" },
   { path: "/games/connect4", what: "Connect Four (four in a row)" },
   { path: "/games/boost", what: "Boost (also 3 Roses or Allimalli, the pass-the-card game)" },
+  { path: "/games/raja", what: "Raja Rani (Raja Rani Chor Police, the chit game: the Police finds the Thief)" },
   { path: "/games/business", what: "Business (the Indian property game)" },
   { path: "/games/cards", what: "Colour Clash (cards, like Uno)" },
   { path: "/games/chess", what: "Chess" },
