@@ -914,7 +914,14 @@ function Bridge() {
       </header>
 
       {/* ───── Workspace grid: nothing overlaps; each region owns its space ───── */}
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,42dvh)_auto_minmax(0,1fr)] gap-2 p-2 lg:grid-cols-[292px_minmax(0,1fr)_380px] lg:grid-rows-1 lg:gap-3 lg:p-3 2xl:grid-cols-[320px_minmax(0,1fr)_420px]">
+      {/* Phones: with the Console open the map is a banner (26% of the screen) so the chat and its suggestions fit;
+          the other tabs give it back 42%. The eye button still opens the full map. Desktop: three columns. */}
+      <div
+        className={cx(
+          "grid min-h-0 flex-1 gap-2 p-2 transition-[grid-template-rows] duration-300 ease-out lg:grid-cols-[292px_minmax(0,1fr)_380px] lg:grid-rows-1 lg:gap-3 lg:p-3 2xl:grid-cols-[320px_minmax(0,1fr)_420px]",
+          tab === "console" ? "grid-rows-[minmax(0,26dvh)_auto_minmax(0,1fr)]" : "grid-rows-[minmax(0,42dvh)_auto_minmax(0,1fr)]",
+        )}
+      >
         {/* Left column: desktop always; phone shows it under the tabs for Profile / Activity */}
         <aside
           className={cx(
@@ -1063,7 +1070,7 @@ function Bridge() {
               role="tab"
               aria-selected={tab === k}
               onClick={() => setTab(k)}
-              className={cx("flex-1 border py-1.5 font-mono text-[10.5px] uppercase tracking-widest", tab === k ? "border-core bg-core/15 text-core" : "border-line text-soft")}
+              className={cx("h-10 flex-1 border font-mono text-[11.5px] uppercase tracking-widest transition-colors", tab === k ? "border-core bg-core/15 text-core" : "border-line text-soft active:bg-raised")}
             >
               {label}
             </button>

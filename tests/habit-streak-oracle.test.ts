@@ -55,5 +55,6 @@ describe("habit streaks match a brute-force count", () => {
       expect(got.rate === null || (got.rate >= 0 && got.rate <= 100)).toBe(true);
       expect(got.last30).toHaveLength(30);
     }
-  });
+    // ~1 s alone; 3000 cases can pass 5 s when the whole suite runs on a busy machine (a false failure).
+  }, 30_000);
 });
