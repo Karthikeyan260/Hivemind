@@ -59,7 +59,7 @@ export function LocationCard() {
         </ul>
       )}
       <div className="mt-3 flex gap-3 text-sm">
-        <Link href="/map" className="flex items-center gap-1 text-data hover:underline">
+        <Link href="/map" className="-ml-2 flex h-10 items-center gap-1.5 rounded-md px-2 text-data transition-colors hover:bg-data/10">
           <MapPin size={13} /> Open the map
         </Link>
       </div>
