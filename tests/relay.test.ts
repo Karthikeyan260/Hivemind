@@ -62,7 +62,15 @@ describe("game relay over a broadcast channel", () => {
   it("keeps each friend's messages private from the other friends on the channel", async () => {
     const ch = channel();
     const tableConns: RelayConn[] = [];
-    relayHost(ch.join(), (c) => tableConns.push(c));
+    // Which friend each table-side connection belongs to: the handshakes can finish in either order.
+    const whose = new Map<string, RelayConn>();
+    relayHost(ch.join(), (c) => {
+      tableConns.push(c);
+      c.on("data", (d) => {
+        const who = (d as { iam?: string }).iam;
+        if (who) whose.set(who, c);
+      });
+    });
     const ann = relayConnect(ch.join());
     const bob = relayConnect(ch.join());
     const annGot: unknown[] = [];
@@ -72,9 +80,13 @@ describe("game relay over a broadcast channel", () => {
     await Promise.all([opened(ann), opened(bob)]);
     await settle();
     expect(tableConns).toHaveLength(2);
+    ann.send({ iam: "ann" });
+    bob.send({ iam: "bob" });
+    await settle();
+    expect(whose.size).toBe(2);
     // The table sends each friend only their own hand.
-    tableConns[0].send({ hand: "ANN-SECRET" });
-    tableConns[1].send({ hand: "BOB-SECRET" });
+    whose.get("ann")!.send({ hand: "ANN-SECRET" });
+    whose.get("bob")!.send({ hand: "BOB-SECRET" });
     await settle();
     expect([...annGot, ...bobGot]).toHaveLength(2);
     expect(JSON.stringify(annGot).includes("BOB")).toBe(false);
