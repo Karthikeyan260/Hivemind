@@ -219,7 +219,7 @@ export default function AppPage() {
                       <span className="mt-0.5 w-8 shrink-0 font-mono text-xs text-core">v{d.version}</span>
                       <span className="min-w-0 flex-1 text-sm">
                         Current
-                        <span className="block font-mono text-[10.5px] text-faint">{timeAgo(d.updated_at)}</span>
+                        <span className="block font-mono text-[11px] text-faint">{timeAgo(d.updated_at)}</span>
                       </span>
                       <Check size={14} className="mt-0.5 text-core" aria-label="Current version" />
                     </li>
@@ -237,7 +237,7 @@ export default function AppPage() {
                           <span className="mt-0.5 w-8 shrink-0 font-mono text-xs text-faint">v{h.version}</span>
                           <span className="min-w-0 flex-1">
                             <span className="line-clamp-2 text-sm text-fg">{h.request}</span>
-                            <span className="block font-mono text-[10.5px] text-faint">{timeAgo(h.at)}</span>
+                            <span className="block font-mono text-[11px] text-faint">{timeAgo(h.at)}</span>
                           </span>
                           <span className="mt-0.5 flex items-center gap-1 text-xs text-soft opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100">
                             <RotateCcw size={12} /> Restore

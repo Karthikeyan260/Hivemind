@@ -146,7 +146,7 @@ export default function AppsPage() {
                 onClick={() => setRequest(x.text)}
                 title={x.text}
                 className={cx(
-                  "flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors duration-150 pointer-coarse:py-1.5",
+                  "flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors duration-150 pointer-coarse:min-h-10 pointer-coarse:px-3.5 pointer-coarse:text-sm",
                   request === x.text
                     ? "border-core/60 bg-core/10 text-fg"
                     : "border-line text-soft hover:border-line-strong hover:text-fg",
@@ -160,7 +160,9 @@ export default function AppsPage() {
           <div className="flex items-center gap-3 border-t border-line px-4 py-2.5">
             <span className="flex min-w-0 items-center gap-1.5 text-xs text-faint">
               <MessageSquareText size={13} className="shrink-0" />
-              <span className="truncate">
+              {/* the full phrase doesn't fit beside the button on a phone */}
+              <span className="truncate sm:hidden">or just say it to HIVEMIND</span>
+              <span className="hidden truncate sm:inline">
                 or say &quot;HIVEMIND, make me an app to…&quot;
               </span>
             </span>
@@ -261,7 +263,7 @@ export default function AppsPage() {
                             : a.name}
                         </span>
                         {failed && (
-                          <span className="flex shrink-0 items-center gap-1 rounded-full bg-alert/15 px-1.5 py-0.5 text-[10.5px] text-alert">
+                          <span className="flex shrink-0 items-center gap-1 rounded-full bg-alert/15 px-1.5 py-0.5 text-[11px] text-alert">
                             <AlertTriangle size={10} /> failed
                           </span>
                         )}
@@ -275,7 +277,7 @@ export default function AppsPage() {
                         {failed ? a.error : a.description}
                       </span>
                     </span>
-                    <span className="hidden shrink-0 text-right font-mono text-[10.5px] text-faint sm:block">
+                    <span className="hidden shrink-0 text-right font-mono text-[11px] text-faint sm:block">
                       {isBuilding ? (
                         <span className="flex items-center gap-1 text-core">
                           <Loader2 size={11} className="animate-spin" />{" "}
