@@ -251,7 +251,7 @@ function Explorer() {
             setDraft(null);
             router.replace("/memories");
           }}
-          className="mb-3 flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-data lg:hidden"
+          className="mb-3 flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-data pointer-coarse:min-h-10 lg:hidden"
         >
           <ChevronLeft size={14} /> All memories
         </button>
@@ -360,10 +360,10 @@ function Explorer() {
             tone="core"
             right={
               <div className="flex items-center gap-3">
-                <button type="button" onClick={edit} className="flex items-center gap-1 font-mono text-[10px] tracking-widest text-soft hover:text-core">
+                <button type="button" onClick={edit} className="hit relative flex items-center gap-1 font-mono text-[11px] tracking-widest text-soft hover:text-core">
                   <Pencil size={12} /> EDIT
                 </button>
-                <button type="button" onClick={remove} className="flex items-center gap-1 font-mono text-[10px] tracking-widest text-soft hover:text-alert">
+                <button type="button" onClick={remove} className="hit relative flex items-center gap-1 font-mono text-[11px] tracking-widest text-soft hover:text-alert">
                   <Trash2 size={12} /> DELETE
                 </button>
               </div>
@@ -460,16 +460,16 @@ function Explorer() {
                       />
                       <div className="flex items-baseline justify-between gap-3">
                         <span className="text-[13px] font-medium">{e.label}</span>
-                        <span className="shrink-0 font-mono text-[10.5px] text-faint">{fmtDate(e.at)}</span>
+                        <span className="shrink-0 font-mono text-[11px] text-faint">{fmtDate(e.at)}</span>
                       </div>
                       {e.detail && <p className="text-[12px] text-soft">{e.detail}</p>}
                       {v && (
                         <div className="mt-1.5">
                           <div className="flex items-center gap-3">
-                            <button type="button" onClick={() => setOpenVersion(expanded ? null : v.version_number)} className="flex items-center gap-1 font-mono text-[10px] tracking-widest text-soft hover:text-data">
+                            <button type="button" onClick={() => setOpenVersion(expanded ? null : v.version_number)} className="flex items-center gap-1 font-mono text-[11px] tracking-widest text-soft hover:text-data pointer-coarse:min-h-9">
                               <ChevronDown size={12} className={cx("transition-transform", expanded && "rotate-180")} /> {expanded ? "HIDE CHANGES" : "SHOW CHANGES"}
                             </button>
-                            <button type="button" onClick={() => restore(v)} className="font-mono text-[10px] tracking-widest text-soft hover:text-core">
+                            <button type="button" onClick={() => restore(v)} className="font-mono text-[11px] tracking-widest text-soft hover:text-core pointer-coarse:min-h-9">
                               RESTORE PREVIOUS
                             </button>
                           </div>
@@ -521,7 +521,7 @@ function Explorer() {
                         <span
                           key={s.name}
                           title={s.direct ? "Mentioned in this memory" : "Mentioned in related memories"}
-                          className={cx("px-1.5 py-0.5 font-mono text-[10.5px] uppercase tracking-wider", s.direct ? "bg-ok/10 text-ok" : "bg-data/10 text-data/80")}
+                          className={cx("px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider", s.direct ? "bg-ok/10 text-ok" : "bg-data/10 text-data/80")}
                         >
                           {s.name}
                         </span>
@@ -543,12 +543,12 @@ function Explorer() {
                           <>
                             <div className="flex items-baseline justify-between gap-2">
                               <span className="truncate text-[12.5px] font-medium">{r.title}</span>
-                              <span className="shrink-0 font-mono text-[10px] text-data">{r.similarity}%</span>
+                              <span className="shrink-0 font-mono text-[11px] text-data">{r.similarity}%</span>
                             </div>
                             <div className="mt-1 h-0.5 bg-line">
                               <div className="h-full bg-data/70" style={{ width: `${r.similarity}%` }} />
                             </div>
-                            <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-faint">{r.type}</div>
+                            <div className="mt-1 font-mono text-[11px] uppercase tracking-wider text-faint">{r.type}</div>
                           </>
                         );
                         return (
