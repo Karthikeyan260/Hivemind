@@ -269,8 +269,8 @@ export function Karaoke({ song, audio, songPlaying, onPlaySong, onPauseSong, onS
             ["song", "With singer", MicVocal],
           ] as const
         ).map(([m, name, Icon]) => (
-          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => switchMode(m)} className={cx("flex items-center gap-1.5 border px-3 py-1.5 text-xs first:rounded-l-full last:rounded-r-full", mode === m ? "border-core bg-core/15 text-core" : "border-line text-soft hover:text-fg")}>
-            <Icon size={13} /> {name}
+          <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => switchMode(m)} className={cx("flex h-9 items-center gap-1.5 border px-3.5 text-[13px] transition-colors first:rounded-l-full last:rounded-r-full pointer-coarse:h-10", mode === m ? "border-core bg-core/15 text-core" : "border-line text-soft hover:text-fg")}>
+            <Icon size={14} /> {name}
           </button>
         ))}
       </div>
@@ -344,13 +344,17 @@ export function Karaoke({ song, audio, songPlaying, onPlaySong, onPauseSong, onS
 
       <footer className="relative z-10 flex flex-col items-center gap-2 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 sm:pt-3">
         {lines.length > 0 && !noTrack && (
-          <div className="flex items-center gap-1 text-xs text-soft sm:absolute sm:bottom-8 sm:left-4" title="Lyrics early or late? Shift them.">
-            <button type="button" onClick={() => nudge(-0.5)} aria-label="Lyrics later" className="p-1.5 hover:text-fg">
-              <Minus size={14} />
+          // Lyrics early or late against the music: shift them half a second at a time (remembered per song).
+          <div className="flex items-center gap-2 text-xs text-soft sm:absolute sm:bottom-6 sm:left-4" title="Lyrics early or late? Shift them.">
+            <button type="button" onClick={() => nudge(-0.5)} aria-label="Lyrics later" className="grid size-10 place-items-center rounded-full border border-line bg-black/30 transition-colors hover:border-line-strong hover:text-fg active:scale-95">
+              <Minus size={16} />
             </button>
-            <span className="w-12 text-center font-mono">{offset ? `${offset > 0 ? "+" : ""}${offset.toFixed(1)}s` : "sync"}</span>
-            <button type="button" onClick={() => nudge(0.5)} aria-label="Lyrics earlier" className="p-1.5 hover:text-fg">
-              <Plus size={14} />
+            <span className="w-20 text-center leading-tight">
+              <span className="block text-[11px] text-faint">Lyrics timing</span>
+              <span className="font-mono text-fg">{offset ? `${offset > 0 ? "+" : ""}${offset.toFixed(1)}s` : "in sync"}</span>
+            </span>
+            <button type="button" onClick={() => nudge(0.5)} aria-label="Lyrics earlier" className="grid size-10 place-items-center rounded-full border border-line bg-black/30 transition-colors hover:border-line-strong hover:text-fg active:scale-95">
+              <Plus size={16} />
             </button>
           </div>
         )}
