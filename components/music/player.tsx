@@ -346,11 +346,11 @@ export function MusicPlayer() {
       {visible && song && (
         <section
           aria-label="Music player"
-          className="fixed inset-x-0 bottom-[var(--tabbar-h)] z-40 h-16 border-t border-line bg-[#0b1016]/95 backdrop-blur-md md:left-52"
+          className="fixed inset-x-0 bottom-[var(--tabbar-h)] z-[45] h-16 border-t border-line bg-[#0b1016]/95 backdrop-blur-md md:left-52"
         >
           {/* Progress: click to seek. */}
-          <div className="absolute inset-x-0 -top-1 h-2 cursor-pointer" onClick={seek} title={`${fmt(time.at)} / ${fmt(time.of)}`}>
-            <div className="mt-[3px] h-0.5 bg-line">
+          <div className="absolute inset-x-0 -top-1 h-2 cursor-pointer pointer-coarse:-top-2 pointer-coarse:h-4" onClick={seek} title={`${fmt(time.at)} / ${fmt(time.of)}`}>
+            <div className="mt-[3px] h-0.5 bg-line pointer-coarse:mt-[7px]">
               <div className="h-full bg-core" style={{ width: `${time.of ? (time.at / time.of) * 100 : 0}%` }} />
             </div>
           </div>
@@ -366,10 +366,11 @@ export function MusicPlayer() {
               <div className="truncate text-sm font-medium">{song.title}</div>
               <div className="truncate text-xs text-soft">{error ?? (blocked ? "Tap ▶ to start the music" : song.artists)}</div>
             </div>
-            <span className="hidden font-mono text-[10.5px] text-faint sm:block">
+            <span className="hidden font-mono text-[11px] text-faint sm:block">
               {fmt(time.at)} / {fmt(time.of)}
             </span>
-            <button type="button" onClick={() => void previous()} aria-label="Previous song" className="p-1.5 text-soft hover:text-fg">
+            {/* on a phone the title needs the room: previous, karaoke and lights live in the queue panel */}
+            <button type="button" onClick={() => void previous()} aria-label="Previous song" className="hit relative hidden p-1.5 text-soft hover:text-fg sm:block">
               <SkipBack size={18} />
             </button>
             <button
@@ -380,7 +381,7 @@ export function MusicPlayer() {
             >
               {loading ? <Loader2 size={18} className="animate-spin" /> : playing ? <Pause size={18} /> : <Play size={18} className="translate-x-px" />}
             </button>
-            <button type="button" onClick={() => void next()} aria-label="Next song" className="p-1.5 text-soft hover:text-fg">
+            <button type="button" onClick={() => void next()} aria-label="Next song" className="hit relative p-1.5 text-soft hover:text-fg">
               <SkipForward size={18} />
             </button>
             <label className="hidden items-center gap-1 text-soft md:flex" title="Volume">
@@ -388,12 +389,20 @@ export function MusicPlayer() {
               <input type="range" min={0} max={1} step={0.05} value={volume} onChange={(e) => setVolume(Number(e.target.value))} className="w-20" aria-label="Volume" />
             </label>
             {canKaraoke(song) && (
-              <button type="button" onClick={() => setKaraoke(song)} aria-label="Karaoke: sing along with the lyrics" title="Karaoke" className="p-1.5 text-soft hover:text-core">
+              <button type="button" onClick={() => setKaraoke(song)} aria-label="Karaoke: sing along with the lyrics" title="Karaoke" className="hidden p-1.5 text-soft hover:text-core sm:block">
                 <MicVocal size={18} />
               </button>
             )}
-            <BeatColorPicker />
-            <button type="button" onClick={() => setShowQueue(!showQueue)} aria-label="Queue" className={cx("p-1.5 hover:text-fg", showQueue ? "text-core" : "text-soft")}>
+            <div className="hidden sm:block">
+              <BeatColorPicker />
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowQueue(!showQueue)}
+              aria-label="Queue"
+              aria-expanded={showQueue}
+              className={cx("hit relative p-1.5 hover:text-fg", showQueue ? "text-core" : "text-soft")}
+            >
               <ListMusic size={18} />
             </button>
             <button
@@ -404,20 +413,39 @@ export function MusicPlayer() {
                 setShowQueue(false);
               }}
               aria-label="Close player"
-              className="p-1.5 text-faint hover:text-fg"
+              className="hit relative p-1.5 text-faint hover:text-fg"
             >
               <X size={16} />
             </button>
           </div>
 
           {showQueue && (
-            <ol className="absolute bottom-full right-2 mb-2 max-h-[50vh] w-[min(22rem,calc(100vw-1rem))] overflow-y-auto border border-line bg-[#0b1016]/98 p-1 shadow-xl">
+            <div className="absolute right-2 bottom-full mb-2 w-[min(22rem,calc(100vw-1rem))] rounded-xl border border-line bg-[#0b1016] shadow-xl">
+              {/* phone: the controls the bar has no room for */}
+              <div className="flex items-center gap-1 border-b border-line px-2 py-1.5 sm:hidden">
+                <span className="mr-auto pl-1 font-mono text-[11px] text-faint">
+                  {fmt(time.at)} / {fmt(time.of)}
+                </span>
+                <button type="button" onClick={() => void previous()} aria-label="Previous song" className="grid size-10 place-items-center rounded-lg text-soft hover:bg-raised hover:text-fg">
+                  <SkipBack size={18} />
+                </button>
+                {canKaraoke(song) && (
+                  <button type="button" onClick={() => setKaraoke(song)} aria-label="Karaoke: sing along with the lyrics" className="grid size-10 place-items-center rounded-lg text-soft hover:bg-raised hover:text-core">
+                    <MicVocal size={18} />
+                  </button>
+                )}
+                <div className="grid size-10 place-items-center">
+                  <BeatColorPicker />
+                </div>
+              </div>
+            <ol className="max-h-[50vh] overflow-y-auto p-1">
               {queue.map((s, i) => (
                 <li key={`${s.id}-${i}`}>
                   <button
                     type="button"
                     onClick={() => void playAt(queue, i)}
-                    className={cx("flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs hover:bg-raised", i === index && "bg-core/10 text-core")}
+                    aria-current={i === index ? "true" : undefined}
+                    className={cx("flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs hover:bg-raised pointer-coarse:min-h-11 pointer-coarse:text-sm", i === index && "bg-core/10 text-core")}
                   >
                     <span className="w-5 shrink-0 text-right font-mono text-faint">{i + 1}</span>
                     <span className="min-w-0 flex-1 truncate">
@@ -428,6 +456,7 @@ export function MusicPlayer() {
                 </li>
               ))}
             </ol>
+            </div>
           )}
         </section>
       )}
