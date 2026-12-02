@@ -32,6 +32,31 @@ const time = (iso: string) => new Date(iso).toLocaleTimeString("en-IN", { timeZo
 export const getComic = (supabase: SupabaseClient, date: string) => readJSON<Comic | null>(supabase, key(date), null);
 export const listComicDates = (supabase: SupabaseClient) => readJSON<string[]>(supabase, "comics/index", []);
 
+/** What an issue's cover shows in the list: its title and the mascot's pose in the first panel. */
+export type Cover = { title: string; frame: Frame };
+const COVERS = "comics/covers";
+const coverOf = (c: Comic): Cover => ({ title: c.title, frame: c.panels[0]?.frame ?? "up-right" });
+
+/**
+ * The covers for the newest issues. Comics made before covers existed are read once and remembered,
+ * so after the first visit this is a single small file.
+ */
+export async function listCovers(supabase: SupabaseClient, dates: string[], limit = 60): Promise<Record<string, Cover>> {
+  const covers = await readJSON<Record<string, Cover>>(supabase, COVERS, {});
+  const missing = dates.slice(0, limit).filter((d) => !covers[d]);
+  if (!missing.length) return covers;
+  const found = await Promise.all(missing.map((d) => getComic(supabase, d).catch(() => null)));
+  let added = 0;
+  found.forEach((c, i) => {
+    if (c) {
+      covers[missing[i]] = coverOf(c);
+      added++;
+    }
+  });
+  if (added) await writeJSON(supabase, COVERS, covers).catch(() => {});
+  return covers;
+}
+
 /** Everything worth drawing from one day, oldest first, as short "10:30 am · …" lines. */
 async function dayEvents(supabase: SupabaseClient, date: string) {
   // India is UTC+5:30 all year.
@@ -94,6 +119,9 @@ export async function makeComic(supabase: SupabaseClient, date: string, name: st
       await writeJSON(supabase, key(date), comic);
       const dates = await listComicDates(supabase);
       if (!dates.includes(date)) await writeJSON(supabase, "comics/index", [date, ...dates].sort().reverse().slice(0, 400));
+      // its cover for the list (a redraw replaces the old one)
+      const covers = await readJSON<Record<string, Cover>>(supabase, COVERS, {}).catch(() => ({}) as Record<string, Cover>);
+      await writeJSON(supabase, COVERS, { ...covers, [date]: coverOf(comic) }).catch(() => {});
       return comic;
     } catch (err) {
       console.warn("comic:", model, err instanceof Error ? err.message.slice(0, 120) : err);

@@ -10,7 +10,7 @@ import { api, useFetch } from "@/lib/client-api";
 
 type Panel = { frame: MascotFrameName; caption: string; bubble: string; mood: "calm" | "happy" | "busy" | "tired" | "proud" | "oops" };
 type Comic = { date: string; title: string; panels: Panel[]; made_at: string; events: number };
-type Feed = { date: string; today: string; comic: Comic | null; dates: string[] };
+type Feed = { date: string; today: string; comic: Comic | null; dates: string[]; covers?: Record<string, { title: string; frame: MascotFrameName }> };
 
 // Each mood gets its own panel colour (light comic-book tints behind the dark-outlined mascot).
 const MOOD: Record<Panel["mood"], { bg: string; dot: string }> = {
@@ -185,12 +185,13 @@ function ComicDay() {
                   const t = new Date(`${x}T12:00:00`);
                   const issue = d.dates.length - d.dates.indexOf(x);
                   const tint = Object.values(MOOD)[t.getDate() % 6];
+                  const cover = d.covers?.[x];
                   return (
                     <button
                       key={x}
                       type="button"
                       onClick={() => setDate(x)}
-                      aria-label={`Comic for ${pretty(x)}`}
+                      aria-label={`Comic for ${pretty(x)}${cover ? `: ${cover.title}` : ""}`}
                       aria-pressed={x === day}
                       className={cx(
                         "group relative aspect-[3/4] overflow-hidden border-[3px] border-black text-left text-black shadow-[3px_3px_0_0_rgba(0,0,0,0.55)] transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_rgba(0,0,0,0.55)] motion-reduce:hover:translate-y-0",
@@ -198,7 +199,14 @@ function ComicDay() {
                       )}
                       style={{ background: `radial-gradient(${tint.dot} 1.2px, transparent 1.3px) 0 0/8px 8px, ${tint.bg}` }}
                     >
-                      <span className="absolute top-1.5 left-1.5 bg-black px-1 font-mono text-[9px] font-bold text-white">#{issue}</span>
+                      <span className="absolute top-1.5 left-1.5 z-10 bg-black px-1 font-mono text-[9px] font-bold text-white">#{issue}</span>
+                      {/* the cover: that day's title and the mascot as it appears in the first panel */}
+                      {cover && (
+                        <span className="absolute inset-x-0 top-0 bottom-[38%] flex flex-col items-center px-1.5 pt-5" style={{ fontFamily: "'Comic Sans MS','Comic Neue',ui-rounded,system-ui,sans-serif" }}>
+                          <span className="line-clamp-2 text-center text-[11px] leading-tight font-black uppercase sm:text-xs">{cover.title}</span>
+                          <MascotFrame frame={cover.frame} size={0} className="mt-auto !h-auto !w-[52%] aspect-square drop-shadow-[2px_2px_0_rgba(0,0,0,0.35)]" />
+                        </span>
+                      )}
                       <span className="absolute inset-x-0 bottom-0 bg-white/85 px-1.5 py-1.5" style={{ fontFamily: "'Comic Sans MS','Comic Neue',ui-rounded,system-ui,sans-serif" }}>
                         <span className="block text-[10px] font-bold uppercase leading-none tracking-wide">{t.toLocaleDateString("en-IN", { weekday: "short" })}</span>
                         <span className="block text-xl font-black leading-tight">{t.getDate()}</span>

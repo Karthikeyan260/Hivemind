@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { handle, HttpError, parseBody } from "@/lib/api";
-import { getComic, listComicDates, makeComic, todayIST } from "@/lib/comic";
+import { getComic, listComicDates, listCovers, makeComic, todayIST } from "@/lib/comic";
 import { db } from "@/lib/db";
 import { getProfile } from "@/lib/profile";
 
@@ -14,7 +14,9 @@ export const GET = handle(async (req: Request) => {
   const date = DateStr.catch(todayIST()).parse(new URL(req.url).searchParams.get("date") ?? todayIST());
   const supabase = db();
   const [comic, dates] = await Promise.all([getComic(supabase, date), listComicDates(supabase)]);
-  return NextResponse.json({ date, today: todayIST(), comic, dates });
+  // each earlier issue's cover (title + mascot pose) for the list; a missing one just shows the date
+  const covers = await listCovers(supabase, dates).catch(() => ({}));
+  return NextResponse.json({ date, today: todayIST(), comic, dates, covers });
 });
 
 /** Draw (or redraw) a day's comic from what happened that day. */
