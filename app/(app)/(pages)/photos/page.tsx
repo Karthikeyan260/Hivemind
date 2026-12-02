@@ -240,7 +240,7 @@ function Photos() {
         <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
         <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="Find photos… e.g. “Ooty trip”" className="pl-9 pr-9" />
         {q && (
-          <button type="button" aria-label="Clear" onClick={() => search("")} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-faint hover:text-fg">
+          <button type="button" aria-label="Clear" onClick={() => search("")} className="hit absolute right-2 top-1/2 -translate-y-1/2 p-1 text-faint hover:text-fg">
             <X size={15} />
           </button>
         )}
@@ -313,10 +313,10 @@ function Photos() {
             <span className="shrink-0 text-xs text-white/50 tabular-nums">
               {open + 1} / {photos.length}
             </span>
-            <button type="button" onClick={() => void remove(cur)} disabled={!!progress && progress.done < progress.total} title={progress && progress.done < progress.total ? "Wait for the upload to finish" : "Delete"} aria-label="Delete photo" className="p-2 text-white/70 hover:text-alert disabled:opacity-30">
+            <button type="button" onClick={() => void remove(cur)} disabled={!!progress && progress.done < progress.total} title={progress && progress.done < progress.total ? "Wait for the upload to finish" : "Delete"} aria-label="Delete photo" className="grid size-10 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-alert disabled:opacity-30">
               <Trash2 size={18} />
             </button>
-            <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="p-2 text-white/80 hover:text-white">
+            <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="grid size-10 place-items-center rounded-full text-white/80 hover:bg-white/10 hover:text-white">
               <X size={20} />
             </button>
           </div>
@@ -381,10 +381,10 @@ function Photos() {
                   <input value={draft.place} onChange={(e) => setDraft({ ...draft, place: e.target.value })} maxLength={80} placeholder="Place, e.g. Ooty" aria-label="Place" className="min-w-0 flex-1 rounded-md border border-white/20 bg-white/5 px-3 py-2 text-sm text-white" />
                 </div>
                 <div className="flex gap-2">
-                  <button type="submit" disabled={saving} className="rounded-md bg-core px-4 py-1.5 text-sm font-semibold text-core-ink disabled:opacity-50">
+                  <button type="submit" disabled={saving} className="rounded-md bg-core px-4 py-1.5 text-sm font-semibold text-core-ink disabled:opacity-50 pointer-coarse:min-h-10">
                     {saving ? "Saving…" : "Save"}
                   </button>
-                  <button type="button" onClick={() => setDraft(null)} className="rounded-md border border-white/20 px-4 py-1.5 text-sm">
+                  <button type="button" onClick={() => setDraft(null)} className="rounded-md border border-white/20 px-4 py-1.5 text-sm pointer-coarse:min-h-10">
                     Cancel
                   </button>
                 </div>
@@ -402,7 +402,7 @@ function Photos() {
                 <button
                   type="button"
                   onClick={() => setDraft({ title: cur.title, taken: cur.hasTakenDate ? dayOf(cur.taken) : "", place: cur.place ?? "" })}
-                  className="ml-auto flex items-center gap-1 rounded-full border border-white/25 px-2.5 py-0.5 text-white/80 hover:border-white/60"
+                  className="ml-auto flex items-center gap-1 rounded-full border border-white/25 px-3 py-1 text-white/80 hover:border-white/60 pointer-coarse:min-h-9"
                 >
                   <Pencil size={11} /> {cur.hasTakenDate && cur.place ? "Edit" : "Add date / place"}
                 </button>
@@ -412,7 +412,7 @@ function Photos() {
             {!!cur.tags.length && (
               <div className="mt-2 flex flex-wrap gap-1">
                 {cur.tags.map((t) => (
-                  <button key={t} type="button" onClick={() => (setOpen(null), search(t))} className="rounded-full border border-white/20 px-2 py-0.5 text-[11px] hover:border-white/50">
+                  <button key={t} type="button" onClick={() => (setOpen(null), search(t))} className="rounded-full border border-white/20 px-2.5 py-1 text-xs hover:border-white/50 pointer-coarse:min-h-9 pointer-coarse:px-3">
                     {t}
                   </button>
                 ))}
