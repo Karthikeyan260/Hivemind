@@ -249,7 +249,7 @@ export default function TheatrePage() {
         <nav aria-label="Genres" className="flex items-center gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
           <span className="mr-1 shrink-0 text-[11px] font-medium tracking-[0.18em] text-white/55 uppercase">Genre</span>
           {[{ id: "all" as const, label: "Any" }, ...GENRE_LIST].map((g) => (
-            <button key={g.id} onClick={() => setGenre(g.id)} aria-pressed={genre === g.id} className={`h-7 shrink-0 rounded-md border px-3 text-xs transition-colors ${genre === g.id ? "border-rose-300/70 bg-rose-400/20 font-medium text-rose-100" : "border-transparent bg-white/8 text-white/75 hover:bg-white/15 hover:text-white"}`}>
+            <button key={g.id} onClick={() => setGenre(g.id)} aria-pressed={genre === g.id} className={`h-7 shrink-0 rounded-md border px-3 text-xs transition-colors pointer-coarse:h-9 pointer-coarse:px-3.5 pointer-coarse:text-[13px] ${genre === g.id ? "border-rose-300/70 bg-rose-400/20 font-medium text-rose-100" : "border-transparent bg-white/8 text-white/75 hover:bg-white/15 hover:text-white"}`}>
               {g.label}
             </button>
           ))}
